@@ -1,0 +1,55 @@
+:root {
+    --bg: #101418;
+    --card: #1a2027;
+    --border: #2d3742;
+    --text: #e8edf2;
+    --muted: #8b98a5;
+    --x: #4cc9f0;
+    --o: #f2a65a;
+    --accent: #243040;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+
+.game {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    padding: 1rem;
+}
+
+
+.title {
+    margin: 0;
+    font-size: clamp(1.75rem, 6vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -0.03rem;
+}
+
+
+.status {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--x);
+    min-height: 1.5em;
+}
+
+
+
+.status.is-o {
+    color: var(--o);
+}
