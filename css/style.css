@@ -132,3 +132,36 @@ body {
     flex-wrap: wrap;
     justify-content: center;
 }
+
+
+.btn {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.6rem 1.4rem;
+    border-radius: 0.5rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: opacity 0.15s ease, background 0.15s ease; 
+}
+
+
+.btn-primary {
+    background: var(--x);
+    color: #0b1015;
+}
+
+.btn-primary:hover {
+    opacity: 0.88;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+
+.btn-ghost:hover {
+    color: var(--text);
+    background: var(--card);
+}
