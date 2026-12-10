@@ -85,3 +85,50 @@ body {
     background: var(--accent);
 }
 
+
+
+.cell:focus-visible {
+    outline: 2px solid var(--x);
+    outline-offset: 3px;
+
+}
+
+
+.cell.is-x {
+    color: var(--x);
+}
+
+.cell.is-o {
+    color: var(--o);
+}
+
+
+.cell.winner {
+    background: var(--accent);
+    border-color: currentColor;
+}
+
+.cell.disabled {
+    cursor: default;
+}
+
+
+.score {
+    display: flex;
+    gap: 1.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+
+.score strong {
+    color: var(--text);
+}
+
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
