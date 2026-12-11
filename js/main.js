@@ -63,4 +63,37 @@ if (win) {
 }
 
 
+function play(i) {
+  const win = findWinner(board);
+  if (board[i] || win || board.every(Boolean)) return;
+
+  board[i] = xTurn ? "X" : "O";
+  xTurn = !xTurn;
+
+  const after = findWinner(board);
+  if (after) score[after.player] += 1;
+  else if (board.every(Boolean)) score.draw += 1;
+
+  render();
+}
+
+function newGame() {
+  board = Array(9).fill(null);
+  xTurn = true;
+  render();
+}
+
+cells.forEach((cell) => {
+  cell.addEventListener("click", () => play(Number(cell.dataset.index)));
+});
+
+newGameBtn.addEventListener("click", newGame);
+
+resetScoreBtn.addEventListener("click", () => {
+  score = { X: 0, O: 0, draw: 0 };
+  render();
+});
+
+
+
  
