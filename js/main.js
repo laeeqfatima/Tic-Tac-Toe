@@ -1,12 +1,12 @@
-const LINES = [
-    [0,1,2],
-    [3,4,5],
-    [6,7,8],
-    [0,3,6],
-    [1,4,7],
-    [2,5,8],
-    [0,4,8],
-    [2,4,6],
+const lines = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
 ];
 
 const boardEl = document.getElementById("board");
@@ -20,23 +20,23 @@ const resetScoreBtn = document.getElementById("reset-score");
 
 let board = Array(9).fill(null);
 let xTurn = true;
-let score = {X:0, O:0, draw: 0};
+let score = { X: 0, O: 0, draw: 0 };
 
 function findWinner(b) {
-    for(const line of LINES) {
-        const[a,c,d] = line;
-        const[v] = b[a];
-        if (v && v === b[c] && v === b[d]) return { player: v, line };
+  for (const line of lines) {
+    const [a, c, d] = line;
+    const v = b[a];
+    if (v && v === b[c] && v === b[d]) return { player: v, line };
   }
   return null;
 }
 
 function render() {
-    const win  = findWinner(board);
-    const full = board.every(Boolean);
+  const win = findWinner(board);
+  const full = board.every(Boolean);
 
-    cells.forEach((cell, i) => {
-        const v = board[i];
+  cells.forEach((cell, i) => {
+    const v = board[i];
     cell.textContent = v || "";
     cell.classList.toggle("is-x", v === "X");
     cell.classList.toggle("is-o", v === "O");
@@ -47,7 +47,8 @@ function render() {
       `Square ${i + 1}${v ? `, ${v}` : ""}`
     );
   });
-if (win) {
+
+  if (win) {
     statusEl.textContent = `${win.player} wins!`;
   } else if (full) {
     statusEl.textContent = "It's a draw";
@@ -59,9 +60,7 @@ if (win) {
   scoreXEl.textContent = score.X;
   scoreOEl.textContent = score.O;
   scoreDrawEl.textContent = score.draw;
-
 }
-
 
 function play(i) {
   const win = findWinner(board);
@@ -94,6 +93,4 @@ resetScoreBtn.addEventListener("click", () => {
   render();
 });
 
-
-
- 
+render();
