@@ -1,4 +1,4 @@
-const lines = [
+const LINES = [
     [0,1,2],
     [3,4,5],
     [6,7,8],
@@ -23,8 +23,8 @@ let xTurn = true;
 let score = {X:0, O:0, draw: 0};
 
 function findWinner(b) {
-    for(const lines of LINES) {
-        const[a,c,d] = lines;
+    for(const line of LINES) {
+        const[a,c,d] = line;
         const[v] = b[a];
         if (v && v === b[c] && v === b[d]) return { player: v, line };
   }
